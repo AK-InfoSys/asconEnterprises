@@ -72,6 +72,7 @@ export function Footer() {
                     <li className="opacity-90">Baghpat</li>
                     <li className="opacity-90">Baraut</li>
                     <li className="opacity-90">Noida</li>
+                    <li className="opacity-90">Gurugram</li>
                     <li className="opacity-90">Saharanpur</li>
                     <li className="opacity-90">Bijnor</li>
                     <li className="opacity-90">Sambhal(Amroha)</li>

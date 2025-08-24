@@ -32,27 +32,65 @@ export default function ContactPage() {
     }))
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault()
+        setIsSubmitting(true)
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+        try {
+            const res = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData),
+            })
 
-    toast({
-      title: "Message Sent Successfully!",
-      description: "We'll get back to you within 24 hours.",
-    })
+            const data = await res.json()
 
-    // Reset form
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      message: "",
-    })
-    setIsSubmitting(false)
-  }
+            if (data.success) {
+                toast({
+                    title: "Message Sent Successfully!",
+                    description: "We'll get back to you within 24 hours.",
+                })
+                setFormData({ name: "", email: "", phone: "", message: "" })
+            } else {
+                toast({
+                    title: "Error",
+                    description: data.message || "Something went wrong. Please try again.",
+                    variant: "destructive",
+                })
+            }
+        } catch (err) {
+            toast({
+                title: "Error",
+                description: "Failed to send message. Please try again later.",
+                variant: "destructive",
+            })
+        }
+
+        setIsSubmitting(false)
+    }
+
+
+    // const handleSubmit = async (e: React.FormEvent) => {
+  //   e.preventDefault()
+  //   setIsSubmitting(true)
+  //
+  //   // Simulate form submission
+  //   await new Promise((resolve) => setTimeout(resolve, 1000))
+  //
+  //   toast({
+  //     title: "Message Sent Successfully!",
+  //     description: "We'll get back to you within 24 hours.",
+  //   })
+  //
+  //   // Reset form
+  //   setFormData({
+  //     name: "",
+  //     email: "",
+  //     phone: "",
+  //     message: "",
+  //   })
+  //   setIsSubmitting(false)
+  // }
 
   return (
     <div className="min-h-screen">
